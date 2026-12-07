@@ -9,3 +9,6 @@ build/
 data/
 *.app/
 *.sqlite3*
+
+.draftpair-word/
+当前工作稿.docx

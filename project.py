@@ -9,7 +9,7 @@ MANIFEST = 'draftpair.json'
 FORMATS = {'.md': 'markdown', '.markdown': 'markdown', '.mdown': 'markdown',
            '.qmd': 'markdown', '.tex': 'latex', '.ltx': 'latex', '.txt': 'text'}
 BUILTINS = {'markdown', 'latex', 'text'}
-RESERVED = {'.git', '.draftpair', '.qmd-margin'}
+RESERVED = {'.git', '.draftpair-word', '.draftpair', '.qmd-margin'}
 
 
 def source_file(root, name):

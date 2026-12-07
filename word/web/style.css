@@ -1,0 +1,124 @@
+/* Word-specific controls layered over the shared DraftPair stylesheet. */
+:root{--paper:#fafbf8;--line:#dce3d9;--line2:#e8ece5;--hover:#eef2eb;--accent:#46694e;--accent-bg:#e6efe5}
+.topbar{background:rgba(250,251,248,.96)}.toc{background:#f2f5ef}.seg{background:#e8ede5}.compare .pane.left{background:#f5f7f2}
+/* A hidden sidebar leaves the grid. Keep the manuscript in its own track. */
+#workspace > #outline { grid-area: 1 / 1; }
+#workspace > #desk { grid-area: 1 / 2; container-type: inline-size; }
+#workspace > #notes { grid-area: 1 / 3; }
+.topbar .btn.primary,.ed-foot .btn.primary,.dlg-f .btn.primary{background:#35523e;border-color:#35523e}.btn.primary:disabled{background:#c6cec4;border-color:#c6cec4}
+::selection{background:#d1e5ce}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button,input,select,textarea,summary{font-family:var(--sans)}button:disabled{cursor:default}
+#notesBtn .n{background:var(--hover)}#wordCount{white-space:nowrap}#fileStatus{white-space:nowrap}
+.word-actions{display:flex;align-items:center;gap:6px;margin-left:auto}.readbar .btn{font-size:12px;height:25px;padding:0 8px}.readbar select,.cbar select{max-width:min(26vw,290px)}
+#more{position:relative}#more summary{cursor:pointer;list-style:none;line-height:23px;color:var(--ink2)}#more summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:28;padding:4px;min-width:180px;border:1px solid var(--line);border-radius:8px;background:white;box-shadow:0 6px 22px #2236271c}
+.menu button{display:block;width:100%;padding:7px 9px;color:var(--ink2);text-align:left;white-space:nowrap;border-radius:5px}.menu button:hover{background:var(--hover)}
+.cbar .case-check{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;color:var(--ink2)}.case-check input{accent-color:var(--ink);margin:0 1px 0 5px}
+#partSummary{font-size:12px;padding:6px 14px;color:#756338;background:#f8f5e8;border-bottom:1px solid var(--line2)}
+#panes .pane{display:flex;flex-direction:column;min-height:0;overflow:hidden;scrollbar-gutter:auto}#panes.narrow.compare .pane:not(.show){display:none}
+.scroller{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;overflow-anchor:none}
+.paper.doc{max-width:46em}.compare .paper.doc{max-width:40em}.panetitle{display:none}
+.block{position:relative;scroll-margin-top:25px}.words{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc .block{margin:0 0 14px}.doc .block[data-kind=paragraph]>.words{text-indent:2em;text-align:justify}
+.doc .block[data-kind=heading]{margin:22px 0 12px}.doc .block[data-kind=heading]>.words,.doc .block.section-heading>.words{font-weight:650;font-size:19px;line-height:1.6}
+.doc .block[data-level="1"]>.words{font-size:24px}.doc .block[data-level="3"]>.words{font-size:17.5px}
+.doc .block.caption .words{text-indent:0;text-align:center;color:var(--ink2);font-size:.9em}
+.block-tools{position:absolute;z-index:2;right:0;bottom:calc(100% - 2px);display:flex;gap:3px;visibility:hidden}
+.block:hover>.block-tools,.block:focus-within>.block-tools,.block:focus-visible>.block-tools{visibility:visible}
+.block-tools button{height:22px;padding:0 8px;border-radius:11px;background:#fff;border:1px solid var(--line);font:11.5px var(--sans);color:var(--ink2);box-shadow:0 2px 8px #0001}.block-tools button:hover{border-color:var(--accent);color:var(--accent)}
+.inline-meta,.changed-format,.picture-hint{font:12px/1.6 var(--sans);color:var(--muted)}.doc p.inline-meta{margin:4px 0;text-indent:0}
+.original-comment{border-left:2px solid var(--anno);padding-left:8px}.original-footnote{margin:5px 0;font:12px/1.6 var(--sans)}.original-footnote summary{color:var(--accent);cursor:pointer}
+.fig{display:block;max-width:100%;height:auto;max-height:520px;object-fit:contain;margin:12px auto;cursor:zoom-in}
+.marked{cursor:pointer}.highlight .removed{background:var(--del-bg);color:var(--del);text-decoration:line-through;text-decoration-color:var(--del-stroke);text-decoration-thickness:1.5px}.highlight .added{background:var(--ins);color:var(--ins-ink)}
+.gap{min-height:22px}.staged .words{border-right:2px solid #7e9d7a}.block.focus{outline:2px solid var(--accent);outline-offset:2px}
+.locked-inline{border-bottom:1px dotted #a2ada0}.table-scroll{overflow-x:auto;margin:10px 0 20px}
+.case-table td{border:1px solid var(--line);vertical-align:top;min-width:3.5em;text-align:left}.case-table tr:first-child td{background:var(--hover)}
+.case-table .block{margin:0}.case-table .words{font:14px/1.65 var(--serif);text-indent:0}
+.compare .scroller{container-type:inline-size}
+.compare .doc>.table-scroll{
+  --table-width:max(100%,min(52rem,calc(100cqi - 36px)));
+  width:var(--table-width);margin-inline:calc((100% - var(--table-width)) / 2);
+}
+.highlight .case-table td:has(> .cell-format){box-shadow:inset 2px 0 var(--line)}
+.case-table .block-tools{top:0;bottom:auto}.empty{padding:20px 14px;color:var(--muted);line-height:1.65}
+#selectionTools:not([hidden]){display:inline-flex;gap:6px;padding:0 8px}#selectionTools button{color:#fff;font-size:12px;padding:2px 3px}
+#writer{margin:0;max-width:calc(100vw - 16px)}#writer[open]{display:block}#writer::backdrop{background:transparent}#writerError:not(:empty){display:block}
+#writer .ed-foot{flex-wrap:wrap}#writer .ed-foot .hint{min-width:90px}#writerForm{margin:0}.error{color:var(--del);font-size:12px}.error:empty{display:none}
+#actionDialog .dlg-h{display:flex;align-items:center;justify-content:space-between}.dlg-b p{line-height:1.6}.dlg-b textarea{width:100%;font:14px/1.6 var(--sans);border:1px solid var(--line);border-radius:7px;padding:8px;color:var(--ink)}
+.action-rows{list-style:none;padding:0}.action-rows li{border-bottom:1px solid var(--line);padding:7px 0}.action-rows .snippet{font:14px/1.6 var(--serif);padding-left:8px;border-left:2px solid var(--line);color:var(--ink2)}
+.choice{display:block;margin:12px 0}.choice small{display:block;margin-left:25px;color:var(--muted)}input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+.text-btn,.bulk-replace{font-size:12px;color:var(--accent);padding:3px 2px}.bulk-replace{margin:8px 10px}
+#pictureDialog{width:fit-content;max-width:96vw;padding:10px}#pictureDialog img{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:auto}#closePicture{display:block;margin:0 0 7px auto}.picture-hint{margin:7px 0 0}
+#toast:not([hidden]){opacity:1;transform:translate(-50%,0);max-width:min(600px,92vw)}
+@media(max-width:760px){#notesBtn{grid-column:3;grid-row:1}#desk{flex:1;min-height:0}.word-actions{margin-left:auto}.readbar{gap:3px 6px}.readbar .btn{font-size:11px;padding:0 5px}.readbar select{max-width:28vw}.cbar .counter{min-width:42px}.case-table td{padding:4px}.editor .hint{display:none}}
+/* All form text, underlined ranges and tab stops come from this version of the Word. */
+
+.cbar .right-versions label,.cbar .left-versions label{display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap;color:var(--muted)}
+.cbar .right-versions select,.cbar .left-versions select{max-width:min(19vw,210px)}
+#compareActions #more summary{height:25px;font-size:12px;padding:0 7px}
+#panes .doc .body-label>.words{font:600 13px/1.55 var(--sans);color:var(--muted);letter-spacing:.05em}
+.cbar.narrow[data-side=left] .left-versions,.cbar.narrow[data-side=right] .right-versions{display:flex;flex:0 1 auto}
+.cbar.narrow .right-versions select,.cbar.narrow .left-versions select{max-width:145px}
+@media(max-width:630px){.cbar.narrow .right-versions,.cbar.narrow .left-versions,.cbar.narrow #compareActions{order:2}.cbar.narrow .mid{margin-left:auto}.cbar.narrow #compareActions{margin-left:auto}.cbar.narrow .right-versions select,.cbar.narrow .left-versions select{max-width:53vw}.readbar .word-actions{flex-wrap:wrap}}
+
+/* Keep a dragged editor and the Word menu within the visible area after a resize. */
+#writer{max-width:var(--writer-width,calc(100vw - 16px));max-height:var(--writer-height,calc(100dvh - 16px));overscroll-behavior:contain}
+#writer.compact-editor .ed-quote{max-height:2.9em}
+#writer.compact-editor textarea{min-height:2.5em;max-height:calc(var(--writer-height) * .36)}
+#writer.compact-editor .ed-foot{position:sticky;bottom:0;z-index:1;justify-content:flex-end;padding-block:6px;background:#fff}
+#writer.compact-editor .hint{display:none}
+#more .menu{position:fixed;right:auto;overflow:auto;overscroll-behavior:contain}
+
+/* The reading area can be narrow on a wide display with both sidebars open. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  #workspace.panel-on:not(.toc-off) {
+    --toc: clamp(144px, 17vw, 182px);
+    --panelw: clamp(228px, 24vw, 260px);
+  }
+  #workspace .p-head, #workspace .p-order { gap: 4px; padding-inline: 8px; flex-wrap: wrap; }
+  #workspace .p-head .seg button, #workspace .p-order .seg button { padding-inline: 6px; }
+}
+@container (max-width: 730px) {
+  #compareBar.narrow {
+    height: auto; min-height: 36px; flex-wrap: wrap; gap: 4px 6px; padding: 4px 7px;
+  }
+  #compareBar.narrow .tabs { flex: 0 0 auto; }
+  #compareBar.narrow .mid { order: 1; margin-left: auto; }
+  #compareBar.narrow .side { order: 2; flex: 0 1 auto; max-width: 100%; }
+  #compareBar.narrow #compareActions { order: 3; margin-left: auto; }
+  #compareBar.narrow select { max-width: min(180px, 55cqw); }
+  #readbar { gap: 4px 7px; padding-inline: 8px; }
+  #readbar select { max-width: min(165px, 48cqw); }
+  #wordActions { flex-wrap: wrap; }
+}
+@container (max-width: 450px) {
+  #compareBar .mid { gap: 1px; }
+  #compareBar .case-check { gap: 2px; }
+  #compareBar .tabs button, #compareBar .icon-btn { padding-inline: 5px; }
+  #compareBar .counter { min-width: 40px; }
+}
+#desk:has(#more[open]) { overflow: visible; z-index: 35; }
+#more .menu { max-width: calc(100vw - 16px); }
+@media (max-width: 760px) and (max-height: 680px) {
+  #workspace.panel-on:not(.toc-off) > #outline { max-height: min(18%, 85px); }
+  #workspace.panel-on:not(.toc-off) > #notes { max-height: min(28%, 128px); }
+}
+/* In a short landscape window, put the two open lists next to each other below the text. */
+@media (max-width: 760px) and (max-height: 500px) {
+  :root { --topbar: 68px; }
+  .topbar { grid-template-rows: 30px 27px; gap: 1px 5px; padding: 4px 8px; }
+  #workspace > :is(#outline, #notes) { max-height: 28%; }
+  #workspace .p-head, #workspace .p-order { padding: 2px 5px; gap: 3px; }
+  #workspace #notes .seg button { padding-inline: 4px; height: 22px; }
+  #compareBar.narrow { gap: 2px 5px; padding: 2px 6px; }
+  #compareBar .tabs button, #compareBar .icon-btn { height: 22px; }
+  #partSummary { max-height: 20px; overflow-y: auto; font-size: 11px; line-height: 1.25; padding: 2px 6px; }
+  #workspace.panel-on:not(.toc-off) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 30%);
+  }
+  #workspace.panel-on:not(.toc-off) > #desk { grid-area: 1 / 1 / 2 / 3; }
+  #workspace.panel-on:not(.toc-off) > #outline { grid-area: 2 / 1; }
+  #workspace.panel-on:not(.toc-off) > #notes { grid-area: 2 / 2; }
+  #workspace.panel-on:not(.toc-off) > :is(#outline, #notes) { min-height: 0; max-height: none; height: 100%; }
+}

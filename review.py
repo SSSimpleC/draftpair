@@ -617,7 +617,11 @@ def main():
     finish.add_argument('--review-note', required=True)
     resume = commands.add_parser('merge-resume')
     resume.add_argument('--journal', type=Path, required=True)
+    from word import commands as word_commands
+    word_commands.arguments(commands.add_parser("word", help="启用 Word 导出、回稿与审阅"))
     args = parser.parse_args()
+    if args.command == "word":
+        return word_commands.run(args, Application, default_data)
     if args.command in ('init', 'doctor'):
         from onboard import initialize, diagnose
         if args.command == 'init':

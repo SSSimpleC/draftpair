@@ -491,7 +491,7 @@ class Store:
         self._refresh_exports()
         return self._batch_meta(batch)
 
-    def publish(self, ch, inputfile, parent_version, applied_ids=(), questions=None):
+    def publish(self, ch, inputfile, parent_version, applied_ids=(), questions=None, *, start_from_live=False):
         """Publish a new candidate from inputfile against the exact current parent.
 
         applied_ids mark submitted notes addressed. questions maps submitted ids to
@@ -509,6 +509,14 @@ class Store:
         with self._tx(write=True) as con:
             self._available(con, ch)
             row = self._open(con, ch)
+            if not row and start_from_live and self._live_version(parent_version):
+                base = self.read_source(ch)
+                checked(parent_version == "live:" + digest(base), "正式正文已更新，请重新核对。", 409)
+                rid = uuid.uuid4().hex
+                con.execute("INSERT INTO rounds(id,ch,started) VALUES(?,?,?)", (rid, ch, stamp()))
+                self._add_version(con, ch, rid, 0, base)
+                parent_version = rid + ":0"
+                row = self._open(con, ch)
             checked(row and self._head(con, row["id"]) == parent_version,
                     "处理目标已更新或已经归档，请核对最新稿。", 409)
             pending = {}

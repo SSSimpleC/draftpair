@@ -157,6 +157,7 @@ def main():
         for path in HERE.iterdir():
             if path.is_file() and path.suffix in {'.py', '.js', '.css', '.html', '.lua', '.txt', '.cmd'}:
                 shutil.copy2(path, tool / path.name)
+        shutil.copytree(HERE / 'word', tool / 'word', ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copytree(HERE / 'sample', tool / 'sample', ignore=shutil.ignore_patterns('.*', '__pycache__'))
         check_manuscript(tool, workspace / "作者's 短篇")
         if os.name == 'nt':
